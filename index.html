@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Сандикош ❤️</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  html, body {
+    height: 100%;
+    width: 100%;
+    overflow: hidden;
+  }
+
+  body {
+    min-height: 100vh;
+    min-height: -webkit-fill-available;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(160deg, #fce4ec 0%, #f8bbd9 35%, #e8d5f5 65%, #d4e8ff 100%);
+    font-family: 'Georgia', serif;
+    position: relative;
+    touch-action: none;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(circle at 20% 20%, rgba(255,182,193,0.45) 0%, transparent 50%),
+      radial-gradient(circle at 80% 80%, rgba(216,191,216,0.45) 0%, transparent 50%);
+    pointer-events: none;
+  }
+
+  .hearts-bg {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  .heart-float {
+    position: absolute;
+    opacity: 0;
+    animation: floatHeart linear infinite;
+  }
+  @keyframes floatHeart {
+    0%   { transform: translateY(110vh); opacity: 0; }
+    10%  { opacity: 0.55; }
+    90%  { opacity: 0.35; }
+    100% { transform: translateY(-10vh); opacity: 0; }
+  }
+
+  .card {
+    background: rgba(255,255,255,0.78);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border-radius: 28px;
+    border: 1px solid rgba(255,255,255,0.95);
+    box-shadow: 0 16px 48px rgba(220,100,150,0.18), 0 4px 16px rgba(0,0,0,0.06);
+    padding: 44px 28px 40px;
+    width: 88vw;
+    max-width: 380px;
+    text-align: center;
+    position: relative;
+    z-index: 10;
+  }
+
+  .emoji-top {
+    font-size: 52px;
+    margin-bottom: 18px;
+    display: block;
+    animation: pulse 2.2s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.18); }
+  }
+
+  .question {
+    font-size: 22px;
+    color: #8b3a62;
+    line-height: 1.55;
+    margin-bottom: 8px;
+    font-weight: normal;
+  }
+  .subtitle {
+    font-size: 13px;
+    color: #c06090;
+    margin-bottom: 36px;
+    opacity: 0.85;
+  }
+
+  .btn-yes {
+    background: linear-gradient(135deg, #e91e8c, #c2185b);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    padding: 15px 40px;
+    font-size: 20px;
+    font-family: 'Georgia', serif;
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease,
+                font-size 0.5s cubic-bezier(0.34,1.56,0.64,1),
+                padding 0.5s cubic-bezier(0.34,1.56,0.64,1),
+                border-radius 0.5s ease;
+    box-shadow: 0 4px 20px rgba(233,30,140,0.38);
+    display: block;
+    margin: 0 auto 20px;
+    position: relative;
+    z-index: 5;
+    max-width: 100%;
+  }
+  .btn-yes:active { transform: scale(0.96); }
+
+  /* NO button — fixed positioned, jumps around */
+  .btn-no {
+    background: rgba(255,255,255,0.65);
+    color: #aaa;
+    border: 1.5px solid rgba(180,180,180,0.5);
+    border-radius: 50px;
+    padding: 13px 32px;
+    font-size: 18px;
+    font-family: 'Georgia', serif;
+    cursor: pointer;
+    position: fixed;
+    z-index: 20;
+    white-space: nowrap;
+    /* transition applied via JS after first tap */
+    touch-action: manipulation;
+  }
+
+  .final-screen {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(160deg, #fce4ec 0%, #f48fb1 45%, #e91e8c 100%);
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    opacity: 0;
+    transition: opacity 0.7s ease;
+  }
+  .final-screen.visible { display: flex; }
+  .final-screen.show { opacity: 1; }
+
+  .final-content {
+    text-align: center;
+    padding: 32px 24px;
+    transform: scale(0.6);
+    transition: transform 0.9s cubic-bezier(0.175, 0.885, 0.32, 1.4);
+  }
+  .final-screen.show .final-content { transform: scale(1); }
+
+  .final-img-placeholder {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    border: 6px solid white;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.2);
+    margin: 0 auto 28px;
+    background: rgba(255,255,255,0.28);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 72px;
+  }
+  .final-text {
+    font-size: 32px;
+    color: white;
+    text-shadow: 0 2px 10px rgba(150,0,70,0.3);
+    font-family: 'Georgia', serif;
+    line-height: 1.45;
+  }
+  .final-hearts {
+    font-size: 38px;
+    margin-top: 18px;
+    animation: bounce 1s ease-in-out infinite alternate;
+  }
+  @keyframes bounce {
+    from { transform: translateY(0); }
+    to   { transform: translateY(-14px); }
+  }
+
+  .confetti-piece {
+    position: fixed;
+    top: -20px;
+    animation: confettiFall linear forwards;
+    z-index: 200;
+    border-radius: 2px;
+    pointer-events: none;
+  }
+  @keyframes confettiFall {
+    0%   { transform: translateY(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hearts-bg" id="heartsBg"></div>
+
+<div class="card" id="mainCard">
+  <span class="emoji-top">🌸</span>
+  <p class="question">Сандикош, прости,<br>ты простишь меня?</p>
+  <p class="subtitle">Я очень сожалею... 🥺</p>
+  <button class="btn-yes" id="btnYes" onclick="handleYes()">Да</button>
+  <button class="btn-no" id="btnNo" onclick="handleNo()">Нет</button>
+</div>
+
+<div class="final-screen" id="finalScreen">
+  <div class="final-content">
+    <img src="https://koshka.top/uploads/posts/2021-11/thumbs/1637887635_15-koshka-top-p-kot-s-rozoi-v-zubakh-18.jpg" alt="котик с розой" style="width:200px;height:200px;border-radius:50%;object-fit:cover;border:6px solid white;box-shadow:0 8px 40px rgba(0,0,0,0.2);display:block;margin:0 auto 28px;">
+    <div class="final-text">Жанмммм ❤️❤️❤️<br>Я люблю тебя!</div>
+    <div class="final-hearts">💕 💕 💕</div>
+  </div>
+</div>
+
+<script>
+  let noCount = 0;
+  let yesStep = 0;
+  let noAnchored = false;
+
+  const btnNo  = document.getElementById('btnNo');
+  const btnYes = document.getElementById('btnYes');
+
+  // After page loads, pin btnNo to fixed coords matching its natural position
+  window.addEventListener('load', function() {
+    setTimeout(anchorNo, 120);
+  });
+
+  function anchorNo() {
+    if (noAnchored) return;
+    const r = btnNo.getBoundingClientRect();
+    btnNo.style.position = 'fixed';
+    btnNo.style.left   = r.left + 'px';
+    btnNo.style.top    = r.top  + 'px';
+    // don't set width/height — let it size naturally
+    noAnchored = true;
+  }
+
+  function handleNo() {
+    if (!noAnchored) anchorNo();
+    noCount++;
+
+    // shrink the "Нет" button
+    const shrink   = Math.max(0.42, 1 - noCount * 0.08);
+    const newFont  = Math.max(10, 18 * shrink);
+    const newPadV  = Math.max(5,  13 * shrink);
+    const newPadH  = Math.max(12, 32 * shrink);
+    const newOpacity = Math.max(0.3, 1 - noCount * 0.08);
+
+    btnNo.style.transition =
+      'left 0.5s cubic-bezier(0.34,1.3,0.64,1),' +
+      'top 0.5s cubic-bezier(0.34,1.3,0.64,1),' +
+      'font-size 0.3s ease, padding 0.3s ease, opacity 0.3s ease';
+
+    btnNo.style.fontSize = newFont + 'px';
+    btnNo.style.padding  = newPadV + 'px ' + newPadH + 'px';
+    btnNo.style.opacity  = newOpacity;
+
+    // grow "Да"
+    yesStep++;
+    growYes();
+
+    // jump after a tiny frame so size is applied first
+    requestAnimationFrame(function() {
+      requestAnimationFrame(jumpNo);
+    });
+  }
+
+  function jumpNo() {
+    var vw = window.innerWidth;
+    var vh = window.innerHeight;
+
+    // measure current button size
+    var r = btnNo.getBoundingClientRect();
+    var bw = r.width  || 80;
+    var bh = r.height || 44;
+
+    var margin = 12;
+    var maxX = vw - bw - margin;
+    var maxY = vh - bh - margin;
+
+    // ensure there's room (tiny button)
+    maxX = Math.max(margin, maxX);
+    maxY = Math.max(margin, maxY);
+
+    var x = Math.random() * (maxX - margin) + margin;
+    var y = Math.random() * (maxY - margin) + margin;
+
+    btnNo.style.left = x + 'px';
+    btnNo.style.top  = y + 'px';
+  }
+
+  function growYes() {
+    var scale  = 1 + yesStep * 0.30;
+    var font   = Math.min(20 * scale, 52);
+    var padV   = Math.min(15 * scale, 50);
+    var padH   = Math.min(40 * scale, window.innerWidth * 0.36);
+    var radius = yesStep >= 4 ? '20px' : '50px';
+
+    btnYes.style.fontSize    = font + 'px';
+    btnYes.style.padding     = padV + 'px ' + padH + 'px';
+    btnYes.style.borderRadius = radius;
+
+    if (yesStep >= 3) {
+      btnYes.style.boxShadow = '0 8px 36px rgba(233,30,140,0.65)';
+    }
+  }
+
+  function handleYes() {
+    launchConfetti();
+    var final = document.getElementById('finalScreen');
+    final.classList.add('visible');
+    requestAnimationFrame(function() {
+      requestAnimationFrame(function() {
+        final.classList.add('show');
+      });
+    });
+    document.getElementById('mainCard').style.display = 'none';
+    btnNo.style.display = 'none';
+  }
+
+  function launchConfetti() {
+    var colors = ['#ff69b4','#ff1493','#ffb6c1','#c71585','#ffe4e1','#ffc0cb','#da70d6','#ff85c8'];
+    for (var i = 0; i < 70; i++) {
+      (function(idx) {
+        setTimeout(function() {
+          var p = document.createElement('div');
+          p.className = 'confetti-piece';
+          p.style.left   = Math.random() * 100 + 'vw';
+          p.style.background = colors[Math.floor(Math.random() * colors.length)];
+          p.style.width  = (Math.random() * 9 + 6) + 'px';
+          p.style.height = (Math.random() * 9 + 6) + 'px';
+          p.style.borderRadius = Math.random() > 0.5 ? '50%' : '3px';
+          p.style.animationDuration = (Math.random() * 2 + 1.6) + 's';
+          document.body.appendChild(p);
+          setTimeout(function() { p.remove(); }, 4000);
+        }, idx * 35);
+      })(i);
+    }
+  }
+
+  // floating hearts
+  (function() {
+    var bg = document.getElementById('heartsBg');
+    var emojis = ['❤️','💕','💖','💗','💓','🌸','✨','🩷'];
+    for (var i = 0; i < 16; i++) {
+      var h = document.createElement('div');
+      h.className = 'heart-float';
+      h.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+      h.style.left   = Math.random() * 96 + 'vw';
+      h.style.fontSize = (Math.random() * 14 + 11) + 'px';
+      h.style.animationDuration = (Math.random() * 9 + 7) + 's';
+      h.style.animationDelay    = (Math.random() * 12) + 's';
+      bg.appendChild(h);
+    }
+  })();
+</script>
+</body>
+</html>
